@@ -9,7 +9,7 @@ The objective is to develop a reference model of an object's motion and understa
 
 This ground truth model will serve as a reference for future experiments involving sensor simulation, measurement processing, and state estimation.
 
-![task from slides](image.png)
+![task from slides](ground-truth.png)
 
 ## Objectives
 

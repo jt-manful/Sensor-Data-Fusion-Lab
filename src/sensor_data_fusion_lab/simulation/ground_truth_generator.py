@@ -15,14 +15,14 @@ def ground_truth(v, a_x, a_y, a_z, steps=1000):
     time = np.linspace(0, max_time, steps)
        
     # modelling the motion through time
-    omega_y = (4 * np.pi * v) 
-    omega_z = (np.pi * v) 
+    omega_y = (4 * np.pi * v) / a_x
+    omega_z = (np.pi * v) / a_x
 
 
     #postion 
     x = v * time
-    y = a_y * np.sin((omega_y/a_x)*time)
-    z= a_z * np.sin((omega_z/a_x)*time)
+    y = a_y * np.sin(omega_y*time)
+    z= a_z * np.sin(omega_z*time)
     position = np.column_stack((x,y,z))
 
     # velocity
@@ -160,7 +160,7 @@ def plot_trajectory(time, position, velocity, acceleration):
     plt.tight_layout()
 
     plt.savefig("ground_truth.png", dpi=300, bbox_inches="tight")
-    plt.show()
+    # plt.show()
 
 
 if __name__ == "__main__":
