@@ -46,7 +46,7 @@ def ground_truth(v, a_x, a_y, a_z, steps=1000):
     save_trajectory(time, position, velocity, acceleration)
 
     # Visualize results
-    plot_trajectory(time, position, velocity, acceleration)
+    # plot_trajectory(time, position, velocity, acceleration)
 
     return {
         "time": time,
@@ -77,7 +77,7 @@ def save_trajectory(time, position, velocity, acceleration):
     )
 
 
-def plot_trajectory(time, position, velocity, acceleration):
+def plot_trajectory(results):
 
     fig = plt.figure(figsize=(15, 10))
 
@@ -85,16 +85,16 @@ def plot_trajectory(time, position, velocity, acceleration):
     ax1 = fig.add_subplot(2, 2, 1, projection="3d")
 
     ax1.plot(
-        position[:, 0],
-        position[:, 1],
-        position[:, 2],
+        results["position"][:, 0],
+        results["position"][:, 1],
+        results["position"][:, 2],
         color="royalblue",
         linewidth=2,
         label="Ground Truth"
     )
 
-    ax1.scatter(*position[0], color="green", s=50, label="Start")
-    ax1.scatter(*position[-1], color="red", s=50, label="End")
+    ax1.scatter(*results["position"][0], color="green", s=50, label="Start")
+    ax1.scatter(*results["position"][-1], color="red", s=50, label="End")
 
     ax1.set_xlabel("X (km)")
     ax1.set_ylabel("Y (km)")
@@ -110,8 +110,8 @@ def plot_trajectory(time, position, velocity, acceleration):
 
     for i in range(3):
         ax2.plot(
-            time,
-            position[:, i],
+            results["time"],
+            results["position"][:, i],
             label=labels[i],
             color=colors[i]
         )
@@ -128,8 +128,8 @@ def plot_trajectory(time, position, velocity, acceleration):
 
     for i in range(3):
         ax3.plot(
-            time,
-            velocity[:, i],
+            results["time"],
+            results["velocity"][:, i],
             label=labels[i],
             color=colors[i]
         )
@@ -145,8 +145,8 @@ def plot_trajectory(time, position, velocity, acceleration):
 
     for i in range(3):
         ax4.plot(
-            time,
-            acceleration[:, i],
+            results["time"],
+            results["acceleration"][:, i],
             label=labels[i],
             color=colors[i]
         )
@@ -160,8 +160,9 @@ def plot_trajectory(time, position, velocity, acceleration):
     plt.tight_layout()
 
     plt.savefig("ground_truth.png", dpi=300, bbox_inches="tight")
-    # plt.show()
+    plt.show()
 
 
 if __name__ == "__main__":
-    ground_truth(20, 10, 1, 1)
+    results = ground_truth(20, 10, 1, 1)
+    plot_trajectory(results)
